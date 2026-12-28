@@ -10,10 +10,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <style>
+  <meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+ <style>
     :root {
-  color-scheme: light only;
-}
+      color-scheme: only light !important;
+      supported-color-schemes: light !important;
+    }
+
     /* Consistent font across Android, iOS and WhatsApp in-app browser */
     html, body, button, input, select, textarea, * {
       font-family: 'Patrick Hand', cursive !important;
@@ -23,18 +27,20 @@
     html, body {
       -webkit-text-size-adjust: 100%;
       text-size-adjust: 100%;
+      color-scheme: only light !important;
     }
 
     html {
       scroll-behavior: smooth;
-      background-color: #e2eef4;
+      background-color: #e2eef4 !important;
     }
 
     body {
       margin: 0;
       padding: 0;
-      background: linear-gradient(135deg, #d7ebf5 0%, #eef6fa 100%);
-      color: #0b3c52;
+      background: linear-gradient(135deg, #d7ebf5 0%, #eef6fa 100%) !important;
+      background-color: #e2eef4 !important;
+      color: #0b3c52 !important;
       min-height: 100vh;
     }
 
@@ -43,7 +49,8 @@
       width: 100%;
       max-width: 480px;
       margin: 0 auto;
-      background-color: #f4f9fc;
+      background-color: #f4f9fc !important;
+      color: #0b3c52 !important;
       min-height: 100vh;
       box-shadow: 0 20px 50px rgba(11, 77, 103, 0.22);
       position: relative;
@@ -63,7 +70,7 @@
 
     /* Hero / Cover Page */
     .hero-bg {
-      background: linear-gradient(170deg, #0d4f6b 0%, #0e5a78 60%, #0a3f57 100%);
+      background: linear-gradient(170deg, #0d4f6b 0%, #0e5a78 60%, #0a3f57 100%) !important;
     }
 
     .logo-circle {
@@ -123,8 +130,8 @@
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(100px);
-      background-color: #0b4d67;
-      color: #ffffff;
+      background-color: #0b4d67 !important;
+      color: #ffffff !important;
       padding: 12px 22px;
       border-radius: 999px;
       font-weight: bold;
@@ -148,7 +155,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(11, 77, 103, 0.96);
+      background: rgba(11, 77, 103, 0.96) !important;
       backdrop-filter: blur(8px);
       border-bottom: 3px solid #00a8cc;
       transition: opacity 0.2s ease;
@@ -157,6 +164,25 @@
     /* Anchor scroll offset for sticky header */
     section[id] {
       scroll-margin-top: 64px;
+    }
+
+    /* Override esplicito se il sistema/browser è in Dark Mode */
+    @media (prefers-color-scheme: dark) {
+      :root, html, body {
+        color-scheme: only light !important;
+        background-color: #e2eef4 !important;
+        color: #0b3c52 !important;
+      }
+
+      .app-shell {
+        background-color: #f4f9fc !important;
+        color: #0b3c52 !important;
+      }
+
+      /* Impedisce a Samsung Internet di oscurare immagini e SVG */
+      img, svg {
+        filter: none !important;
+      }
     }
   </style>
 </head>
