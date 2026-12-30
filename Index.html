@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta name="color-scheme" content="light only">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Welcome Book - Festa d'Estate | Fertilia - Sardegna</title>
+  <!-- Google Fonts: Patrick Hand (consistent across Android, iOS, Windows, Mac and WhatsApp WebView) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="color-scheme" content="light only">
+  <meta name="supported-color-schemes" content="light">
+  <style>
+    :root {
+      color-scheme: only light !important;
+      supported-color-schemes: light !important;
+    }
+
+    /* Consistent font across Android, iOS and WhatsApp in-app browser */
+    html, body, button, input, select, textarea, * {
+      font-family: 'Patrick Hand', cursive !important;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      color-scheme: only light !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #e2eef4 !important;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #d7ebf5 0%, #eef6fa 100%) !important;
+      background-color: #e2eef4 !important;
+      color: #0b3c52 !important;
+      min-height: 100vh;
+    }
+
+    /* Mobile-first phone frame on desktop */
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      background-color: #f4f9fc !important;
+      color: #0b3c52 !important;
+      min-height: 100vh;
+      box-shadow: 0 20px 50px rgba(11, 77, 103, 0.22);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 520px) {
+      body {
+        padding: 20px 0;
+      }
+      .app-shell {
+        border-radius: 32px;
+        border: 6px solid #0b4d67;
+        overflow: hidden;
+      }
+    }
+
+    /* Hero / Cover Page */
+    .hero-bg {
+      background: linear-gradient(170deg, #0d4f6b 0%, #0e5a78 60%, #0a3f57 100%) !important;
+    }
+
+    .logo-circle {
+      border: 8px solid #00a8cc;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28), inset 0 2px 8px rgba(0, 168, 204, 0.15);
+    }
+
+    /* Tactile flag buttons */
+    .flag-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 2.5px solid rgba(255, 255, 255, 0.55);
+      border-radius: 16px;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.22), 0 10px 18px rgba(0, 0, 0, 0.18);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+      cursor: pointer;
+    }
+
+    .flag-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+      transform: translateY(-2px);
+    }
+
+    .flag-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.22);
+    }
+
+    .flag-btn.active {
+      background: rgba(0, 168, 204, 0.45);
+      border-color: #7ee8ff;
+    }
+
+    /* Quick index cards */
+    .index-card {
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 4px 10px rgba(11, 77, 103, 0.08);
+    }
+
+    .index-card:active {
+      transform: scale(0.97);
+    }
+
+    /* Action buttons */
+    .action-btn {
+      transition: transform 0.12s ease, opacity 0.12s ease;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.16);
+    }
+
+    .action-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.16);
+    }
+
+    /* Toast notification */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background-color: #0b4d67 !important;
+      color: #ffffff !important;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      z-index: 1000;
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      pointer-events: none;
+      white-space: nowrap;
+      border: 2px solid #00a8cc;
+    }
+
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Sticky top bar */
+    #sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 77, 103, 0.96) !important;
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid #00a8cc;
+      transition: opacity 0.2s ease;
+    }
+
+    /* Anchor scroll offset for sticky header */
+    section[id] {
+      scroll-margin-top: 64px;
+    }
+
+    /* Override esplicito se il sistema/browser è in Dark Mode */
+    @media (prefers-color-scheme: dark) {
+      :root, html, body {
+        color-scheme: only light !important;
+        background-color: #e2eef4 !important;
+        color: #0b3c52 !important;
+      }
+
+      .app-shell {
+        background-color: #f4f9fc !important;
+        color: #0b3c52 !important;
+      }
+
+      /* Impedisce a Samsung Internet di oscurare immagini e SVG */
+      img, svg {
+        filter: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ==================== PAGE 1: COVER / HERO ==================== -->
+    <header id="home" class="hero-bg text-white px-4 pt-6 pb-8 text-center flex flex-col items-center justify-between min-h-[100vh] sm:min-h-[840px]">
+
+      <!-- Circular Logo with direct PNG/JPG image -->
+      <div class="logo-circle w-40 h-40 sm:w-44 sm:h-44 rounded-full bg-white flex items-center justify-center p-0 overflow-hidden mx-auto mt-1">
+        <img src="images/logo.jpg" alt="Festa d'Estate Logo" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/300x300/0b4d67/ffffff?text=Festa+d%27Estate'" />
+      </div>
+
+      <!-- Title & Tagline -->
+      <div class="my-4">
+        <h1 class="text-[2.65rem] sm:text-[3.4rem] font-extrabold uppercase tracking-wide text-white drop-shadow-md leading-tight">
+          FESTA D'ESTATE
+        </h1>
+        <p class="text-base sm:text-lg font-bold tracking-widest text-sky-300 mt-1 uppercase">
+          FERTILIA - SARDEGNA
+        </p>
+        <p id="hero-tagline" data-i18n="heroTagline" class="text-sm sm:text-base text-sky-100 mt-1 italic">
+          la vostra casa vacanze a due passi dal mare
+        </p>
+      </div>
+
+      <!-- Language Selector (5 Large Tactile Rounded Flags: 3 top + 2 bottom) -->
+      <div class="w-full max-w-md mx-auto mt-2">
+        <p id="lang-label" class="text-xs sm:text-sm font-bold tracking-widest text-sky-200 uppercase mb-4">
+          SCEGLI LA LINGUA / CHOOSE YOUR LANGUAGE
+        </p>
+
+        <!-- Row 1: IT, EN, ES -->
+        <div class="grid grid-cols-3 gap-3.5 mb-3.5">
+          <!-- IT -->
+          <button onclick="selectLanguage('it')" id="btn-lang-it" class="flag-btn active py-4 px-2 flex flex-col items-center justify-center gap-2.5">
+            <svg viewBox="0 0 60 40" width="92" height="60" class="w-[92px] h-[60px] shrink-0 rounded-lg border-2 border-white shadow-md">
+              <rect width="20" height="40" x="0" fill="#009246"/>
+              <rect width="20" height="40" x="20" fill="#ffffff"/>
+              <rect width="20" height="40" x="40" fill="#ce2b37"/>
+            </svg>
+            <span class="text-white font-extrabold text-base tracking-wider">IT</span>
+          </button>
+
+          <!-- EN -->
+          <button onclick="selectLanguage('en')" id="btn-lang-en" class="flag-btn py-4 px-2 flex flex-col items-center justify-center gap-2.5">
+            <svg viewBox="0 0 60 40" width="92" height="60" class="w-[92px] h-[60px] shrink-0 rounded-lg border-2 border-white shadow-md">
+              <rect width="60" height="40" fill="#012169"/>
+              <path d="M0,0 L60,40 M60,0 L0,40" stroke="#fff" stroke-width="8"/>
+              <path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="4"/>
+              <path d="M30,0 V40 M0,20 H60" stroke="#fff" stroke-width="12"/>
+              <path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="7"/>
+            </svg>
+            <span class="text-white font-extrabold text-base tracking-wider">EN</span>
+          </button>
+
+          <!-- ES -->
+          <button onclick="selectLanguage('es')" id="btn-lang-es" class="flag-btn py-4 px-2 flex flex-col items-center justify-center gap-2.5">
+            <svg viewBox="0 0 60 40" width="92" height="60" class="w-[92px] h-[60px] shrink-0 rounded-lg border-2 border-white shadow-md">
+              <rect width="60" height="40" fill="#AA151B"/>
+              <rect width="60" height="20" y="10" fill="#F1BF00"/>
+            </svg>
+            <span class="text-white font-extrabold text-base tracking-wider">ES</span>
+          </button>
+        </div>
+
+        <!-- Row 2: FR, DE centered -->
+        <div class="grid grid-cols-2 gap-3.5 w-[72%] mx-auto">
+          <!-- FR -->
+          <button onclick="selectLanguage('fr')" id="btn-lang-fr" class="flag-btn py-4 px-2 flex flex-col items-center justify-center gap-2.5">
+            <svg viewBox="0 0 60 40" width="92" height="60" class="w-[92px] h-[60px] shrink-0 rounded-lg border-2 border-white shadow-md">
+              <rect width="20" height="40" x="0" fill="#0055A4"/>
+              <rect width="20" height="40" x="20" fill="#ffffff"/>
+              <rect width="20" height="40" x="40" fill="#EF4135"/>
+            </svg>
+            <span class="text-white font-extrabold text-base tracking-wider">FR</span>
+          </button>
+
+          <!-- DE -->
+          <button onclick="selectLanguage('de')" id="btn-lang-de" class="flag-btn py-4 px-2 flex flex-col items-center justify-center gap-2.5">
+            <svg viewBox="0 0 60 40" width="92" height="60" class="w-[92px] h-[60px] shrink-0 rounded-lg border-2 border-white shadow-md">
+              <rect width="60" height="13.4" y="0" fill="#000000"/>
+              <rect width="60" height="13.4" y="13.3" fill="#DD0000"/>
+              <rect width="60" height="13.4" y="26.6" fill="#FFCE00"/>
+            </svg>
+            <span class="text-white font-extrabold text-base tracking-wider">DE</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Subtle scroll hint -->
+      <a href="#index" class="mt-6 text-sky-200 text-xs font-bold flex flex-col items-center gap-1 opacity-85 hover:opacity-100">
+        <span data-i18n="scrollHint">Scorri per iniziare</span>
+        <span class="text-lg leading-none">⬇</span>
+      </a>
+    </header>
+
+    <!-- ==================== STICKY TOP BAR ==================== -->
+    <nav id="sticky-bar" class="text-white px-4 py-2.5 flex items-center justify-between shadow-md">
+      <a href="#home" class="flex items-center gap-2 font-bold text-sm bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-full transition">
+        <span>🏠</span>
+        <span data-i18n="navHome">Lingue / Home</span>
+      </a>
+      <a href="#index" class="font-bold text-sm text-sky-200 hover:text-white transition flex items-center gap-1">
+        <span>📋</span>
+        <span data-i18n="navIndex">Indice</span>
+      </a>
+      <div class="flex items-center gap-1">
+        <button onclick="selectLanguage('it', false)" class="text-xs px-1.5 py-0.5 rounded bg-white/15 hover:bg-white/30">🇮🇹</button>
+        <button onclick="selectLanguage('en', false)" class="text-xs px-1.5 py-0.5 rounded bg-white/15 hover:bg-white/30">🇬🇧</button>
+        <button onclick="selectLanguage('es', false)" class="text-xs px-1.5 py-0.5 rounded bg-white/15 hover:bg-white/30">🇪🇸</button>
+        <button onclick="selectLanguage('fr', false)" class="text-xs px-1.5 py-0.5 rounded bg-white/15 hover:bg-white/30">🇫🇷</button>
+        <button onclick="selectLanguage('de', false)" class="text-xs px-1.5 py-0.5 rounded bg-white/15 hover:bg-white/30">🇩🇪</button>
+      </div>
+    </nav>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="px-4 py-6 space-y-8">
+
+      <!-- PAGE 2: QUICK INDEX (8 Colorful Cards) -->
+      <section id="index">
+        <h2 data-i18n="indexTitle" class="text-xl font-extrabold uppercase text-[#0b4d67] border-b-4 border-[#00a8cc] pb-1.5 mb-4 flex items-center gap-2">
+          <span>📋</span> INDICE RAPIDO
+        </h2>
+
+        <div class="grid grid-cols-2 gap-3">
+          <a href="#arrivo" class="index-card bg-sky-100 border-2 border-sky-300 rounded-2xl p-3 flex flex-col items-center text-center gap-1">
+            <span class="text-2xl">🔑</span>
+            <span data-i18n="idx1Title" class="font-bold text-base text-sky-900 leading-tight">Arrivo e Regole</span>
+            <span data-i18n="idx1Sub" class="text-xs text-sky-700 leading-tight">Check-in, Accesso, Wi-Fi</span>
+          </a>
+
+          <a href="#contatti" class="index-card bg-rose-100 border-2 border-rose-300 rounded-2xl p-3 flex flex-col items-center text-center gap-1">
+            <span class="text-2xl">📞</span>
+            <span data-i18n="idx2Title" class="font-bold text-base text-rose-900 leading-tight">Numeri Utili</span>
+            <span data-i18n="idx2Sub" class="text-xs text-rose-700 leading-tight">Host WhatsApp e 112</span>
+          </a>
+
+          <a href="#differenziata" class="index-card bg-emerald-100 border-2 border-emerald-300 rounded-2xl p-3 flex flex-col items-center text-center gap-1">
+            <span class="text-2xl">♻️</span>
+            <span data-i18n="idx3Title" class="font-bold text-base text-emerald-900 leading-tight">Differenziata</span>
+            <span data-i18n="idx3Sub" class="text-xs text-emerald-700 leading-tight">Calendario e bidoni</span>
+          </a>
+
+          <a href="#trasporti" class="index-card bg-amber-100 border-2 border-amber-300 rounded-2xl p-3 flex flex-col items-center text-center gap-1">
+            <span class="text-2xl">🚌</span>
+            <span data-i18n="idx4Title" class="font-bold text-base text-amber-900 leading-tight">Trasporti e Auto</span>
+            <span data-i18n="idx4Sub" class="text-xs text-amber-700 leading-tight">Taxi, Bus ARST, Noleggio</span>
+          </a>
+
+          <a href="#mangiare" class="index-card bg-orange-100 border-2 border-orange-300 rounded-2xl p-3 flex flex-col items-center text-center gap-1">
+            <span class="text-2xl">🍕</span>
+            <span data-i18n="idx5Title" class="font-bold text-base text-orange-900 leading-tight">Dove Mangiare</span>
+            <span data-i18n="idx5Sub" class="text-xs text-orange-700 leading-tight">Ristoranti, Pub e Bar</span>
+          </a>
+
+          <a href="#servizi" class="index-card bg-teal-100 border-2 border-teal-300 rounded-2xl p-3 flex flex-col items-center text-center gap-1">
+            <span class="text-2xl">🛒</span>
+            <span data-i18n="idx6Title" class="font-bold text-base text-teal-900 leading-tight">Supermercato e Farmacia</span>
+            <span data-i18n="idx6Sub" class="text-xs text-teal-700 leading-tight">Servizi essenziali in paese</span>
+          </a>
+
+          <a href="#dispositivi" class="index-card bg-indigo-100 border-2 border-indigo-300 rounded-2xl p-3 flex flex-col items-center text-center gap-1">
+            <span class="text-2xl">🔌</span>
+            <span data-i18n="idx7Title" class="font-bold text-base text-indigo-900 leading-tight">Dispositivi in casa</span>
+            <span data-i18n="idx7Sub" class="text-xs text-indigo-700 leading-tight">In preparazione</span>
+          </a>
+
+          <a href="#spiagge" class="index-card bg-cyan-100 border-2 border-cyan-300 rounded-2xl p-3 flex flex-col items-center text-center gap-1">
+            <span class="text-2xl">🏖️</span>
+            <span data-i18n="idx8Title" class="font-bold text-base text-cyan-900 leading-tight">Spiagge e Dintorni</span>
+            <span data-i18n="idx8Sub" class="text-xs text-cyan-700 leading-tight">In preparazione</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- SECTION: ARRIVO, ACCESSO & REGOLAMENTO -->
+      <section id="arrivo" class="bg-white rounded-3xl p-4 shadow-md border-2 border-sky-200 space-y-4">
+        <h2 data-i18n="arrivoTitle" class="text-lg font-extrabold uppercase text-[#0b4d67] border-b-2 border-[#00a8cc] pb-1.5 flex items-center gap-2">
+          <span>🔑</span> Arrivo, Accesso e Regolamento
+        </h2>
+
+        <!-- Come arrivare -->
+        <div class="bg-sky-50 rounded-2xl p-3.5 border border-sky-200">
+          <p data-i18n="howToArrive" class="text-sm text-slate-800 leading-snug mb-3">
+            <strong>Come arrivare:</strong> usa solo Google Maps e cerca <strong>"Festa d'Estate"</strong> (non l'indirizzo stradale Via Aurelio di Pietro, 14, perché i numeri civici non sono precisi).
+          </p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Festa+d%27Estate+Fertilia" target="_blank" rel="noopener"
+             class="action-btn w-full bg-[#0b4d67] hover:bg-[#0e5a78] text-white font-bold text-sm py-2.5 px-4 rounded-xl flex items-center justify-center gap-2">
+            <svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#EA4335"/>
+              <circle cx="12" cy="9" r="2.75" fill="#FFFFFF"/>
+            </svg>
+            <span data-i18n="openMaps">"Festa d'Estate" su Google Maps</span>
+          </a>
+        </div>
+
+        <!-- Check-in / Check-out -->
+        <div class="grid grid-cols-2 gap-3 text-center">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3">
+            <p class="text-sm sm:text-base font-bold uppercase text-emerald-700">Check-in</p>
+            <p class="text-2xl sm:text-3xl font-extrabold text-emerald-900">15:00</p>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3">
+            <p class="text-sm sm:text-base font-bold uppercase text-amber-700">Check-out</p>
+            <p class="text-2xl sm:text-3xl font-extrabold text-amber-900">10:00</p>
+          </div>
+        </div>
+
+        <!-- Accesso senza chiavi -->
+        <div class="bg-cyan-50 border-l-4 border-[#00a8cc] rounded-r-2xl p-3.5 text-base space-y-2">
+          <p data-i18n="keylessTitle" class="font-bold text-[#0b4d67] text-[1.05rem]">🔐 Accesso senza chiavi (Condominio e Appartamento):</p>
+          <ol class="list-decimal pl-5 space-y-1.5 text-slate-800 leading-snug text-base">
+            <li data-i18n="keyless1"><strong>Porta esterna del condominio:</strong> apri con il link dedicato inviato prima del check-in.</li>
+            <li data-i18n="keyless2"><strong>Porta dell'appartamento:</strong> dall'esterno inserisci il codice e premi <svg viewBox="0 0 24 24" class="inline-block w-4 h-4 -mt-0.5 align-middle" fill="none" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-label="spunta verde"><polyline points="20 6 9 17 4 12"/></svg> <strong style="color:#16a34a;">[1]</strong>; per chiudere uscendo premi il <svg viewBox="0 0 24 24" class="inline-block w-4 h-4 -mt-0.5 align-middle" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-label="lucchetto rosso"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <strong style="color:#dc2626;">[2]</strong>; dall'interno premi solo il pulsante centrale <svg viewBox="0 0 16 16" class="inline-block w-3.5 h-3.5 -mt-0.5 align-middle" aria-label="pallino azzurro"><circle cx="8" cy="8" r="6" fill="#0ea5e9"/></svg> <strong style="color:#0ea5e9;">[3]</strong> (non girare la manopola).</li>
+          </ol>
+          <!-- 3 equal-sized square rounded images with numbered badges -->
+          <div class="grid grid-cols-3 gap-2 pt-2">
+            <div class="relative aspect-square rounded-xl overflow-hidden border-2 border-sky-200 bg-white shadow-sm">
+              <img src="images/flag.jpg" alt="Spunta verde ingresso" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/200x200/e0f2fe/0b4d67?text=IMG+1'" />
+              <span class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-[#16a34a] text-white font-extrabold text-sm flex items-center justify-center border border-white shadow">1</span>
+            </div>
+            <div class="relative aspect-square rounded-xl overflow-hidden border-2 border-sky-200 bg-white shadow-sm">
+              <img src="images/lucchetto.jpg" alt="Lucchetto chiusura" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/200x200/fee2e2/dc2626?text=IMG+2'" />
+              <span class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-[#dc2626] text-white font-extrabold text-sm flex items-center justify-center border border-white shadow">2</span>
+            </div>
+            <div class="relative aspect-square rounded-xl overflow-hidden border-2 border-sky-200 bg-white shadow-sm">
+              <img src="images/pulsante.jpg" alt="Pulsante interno" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/200x200/e0f2fe/0ea5e9?text=IMG+3'" />
+              <span class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-[#0ea5e9] text-white font-extrabold text-sm flex items-center justify-center border border-white shadow">3</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- House Rules -->
+        <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3.5 text-sm space-y-2">
+          <p class="font-bold text-rose-900 flex items-center gap-1.5"><span>📜</span> <span data-i18n="rulesTitle">Regole della Casa</span></p>
+          <ul class="space-y-1.5 text-slate-800 leading-snug list-disc pl-5">
+            <li data-i18n="rule1">Firma del contratto di locazione e pagamento della <strong>tassa di soggiorno</strong> in contanti all'arrivo.</li>
+            <li data-i18n="rule2"><strong>Vietato</strong> fumare all'interno (consentito solo sui terrazzi).</li>
+            <li data-i18n="rule3"><strong>Vietato</strong> introdurre animali.</li>
+            <li data-i18n="rule4"><strong>Silenzio (23:00 - 07:00):</strong> niente musica ad alto volume o schiamazzi (regola condominiale).</li>
+          </ul>
+        </div>
+
+        <!-- Wi-Fi Box (Single instance placed immediately AFTER Regole della Casa) -->
+        <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-3 space-y-2.5">
+          <p class="font-bold text-indigo-950 text-base flex items-center gap-1.5">
+            <span>📶</span> Wi-Fi
+          </p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="bg-white border border-indigo-200 rounded-xl px-2.5 py-2 text-center">
+              <p data-i18n="wifiNetworkLabel" class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Rete</p>
+              <p id="wifi-ssid" class="text-base font-extrabold text-slate-900 mt-0.5 break-all">TIM FESTA</p>
+            </div>
+            <div class="bg-white border border-indigo-200 rounded-xl px-2.5 py-2 text-center">
+              <p data-i18n="wifiPasswordLabel" class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Password</p>
+              <p id="wifi-pwd" class="text-base font-mono font-extrabold text-slate-900 mt-0.5 tracking-wide break-all">festa8891</p>
+            </div>
+          </div>
+          <button onclick="copyWifiPassword()" type="button"
+                  class="action-btn w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm py-2.5 px-4 rounded-xl flex items-center justify-center gap-2">
+            <span>📋</span>
+            <span data-i18n="copyWifi">Copia Password Wi-Fi</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- SECTION: NUMERI UTILI E EMERGENZE -->
+      <section id="contatti" class="bg-white rounded-3xl p-4 shadow-md border-2 border-rose-200 space-y-3">
+        <h2 data-i18n="numeriTitle" class="text-lg font-extrabold uppercase text-[#0b4d67] border-b-2 border-rose-400 pb-1.5 flex items-center gap-2">
+          <span>📞</span> Numeri Utili e Emergenze
+        </h2>
+
+        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3.5 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="font-bold text-[#0b4d67] text-sm">Host Festa d'Estate - Paolo</p>
+              <p class="text-base font-extrabold text-slate-900">+39 368 362 2122</p>
+            </div>
+            <span class="text-3xl">👋</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <a href="https://wa.me/393683622122" target="_blank" rel="noopener"
+               class="action-btn bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm py-2.5 rounded-xl flex items-center justify-center gap-1.5">
+              <span>💬</span> WhatsApp
+            </a>
+            <a href="tel:+393683622122"
+               class="action-btn bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm py-2.5 rounded-xl flex items-center justify-center gap-1.5">
+              <span>📞</span> <span data-i18n="callHost">Chiama Host</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 bg-red-50 border border-red-200 rounded-2xl p-3">
+          <p data-i18n="emergencyDesc" class="text-xs text-red-950 leading-snug">
+            Per i visitatori stranieri questo è il numero per polizia e emergenze sanitarie
+          </p>
+          <a href="tel:112"
+             class="action-btn bg-red-600 hover:bg-red-700 text-white font-extrabold text-lg py-2.5 px-6 min-w-[124px] rounded-2xl flex items-center justify-center gap-2 shrink-0 shadow-lg">
+            <span>🚨</span>
+            <span>112</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- SECTION: RACCOLTA DIFFERENZIATA -->
+      <section id="differenziata" class="bg-white rounded-3xl p-4 shadow-md border-2 border-emerald-200 space-y-3">
+        <h2 data-i18n="diffTitle" class="text-lg font-extrabold uppercase text-[#0b4d67] border-b-2 border-emerald-400 pb-1.5 flex items-center gap-2">
+          <span>♻️</span> Raccolta Differenziata
+        </h2>
+
+        <div class="space-y-2.5">
+          <!-- Vetro -->
+          <div class="flex items-center justify-between bg-green-100 border-l-8 border-green-600 rounded-xl p-3">
+            <div>
+              <p class="font-extrabold text-green-900 text-sm" data-i18n="wasteGlass">Vetro</p>
+              <p class="text-xs text-green-800" data-i18n="wasteGlassDesc">Secchio verde senza sacchetti</p>
+            </div>
+            <span class="bg-green-600 text-white text-xs font-bold px-2.5 py-1 rounded-full shrink-0" data-i18n="dayMon">Lunedì sera</span>
+          </div>
+
+          <!-- Carta -->
+          <div class="flex items-center justify-between bg-blue-100 border-l-8 border-blue-600 rounded-xl p-3">
+            <div>
+              <p class="font-extrabold text-blue-900 text-sm" data-i18n="wastePaper">Carta</p>
+              <p class="text-xs text-blue-800" data-i18n="wastePaperDesc">Secchio blu senza sacchetti</p>
+            </div>
+            <span class="bg-blue-600 text-white text-xs font-bold px-2.5 py-1 rounded-full shrink-0" data-i18n="dayTue">Martedì sera</span>
+          </div>
+
+          <!-- Secco Indifferenziato -->
+          <div class="flex items-center justify-between bg-slate-200 border-l-8 border-slate-600 rounded-xl p-3">
+            <div>
+              <p class="font-extrabold text-slate-900 text-sm" data-i18n="wasteDry">Secco Indifferenziato</p>
+              <p class="text-xs text-slate-700" data-i18n="wasteDryDesc">Secchio grigio in sacchetto di plastica</p>
+            </div>
+            <span class="bg-slate-700 text-white text-xs font-bold px-2.5 py-1 rounded-full shrink-0" data-i18n="dayWed">Mercoledì sera</span>
+          </div>
+
+          <!-- Plastica & Metallo -->
+          <div class="flex items-center justify-between bg-yellow-100 border-l-8 border-yellow-500 rounded-xl p-3">
+            <div>
+              <p class="font-extrabold text-yellow-900 text-sm" data-i18n="wastePlastic">Plastica &amp; Metallo</p>
+              <p class="text-xs text-yellow-800" data-i18n="wastePlasticDesc">Solo sacchetto senza secchio</p>
+            </div>
+            <span class="bg-yellow-600 text-white text-xs font-bold px-2.5 py-1 rounded-full shrink-0" data-i18n="dayThu">Giovedì sera</span>
+          </div>
+
+          <!-- Organico -->
+          <div class="flex items-center justify-between bg-amber-100 border-l-8 border-amber-800 rounded-xl p-3">
+            <div>
+              <p class="font-extrabold text-amber-950 text-sm" data-i18n="wasteOrganic">Organico</p>
+              <p class="text-xs text-amber-900" data-i18n="wasteOrganicDesc">Secchio marrone sacchetto bio</p>
+            </div>
+            <span class="bg-amber-800 text-white text-xs font-bold px-2.5 py-1 rounded-full shrink-0" data-i18n="dayOrg">Dom Mer Ven sera</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: MEZZI DI TRASPORTO & NOLEGGIO -->
+      <section id="trasporti" class="bg-white rounded-3xl p-4 shadow-md border-2 border-amber-200 space-y-4">
+        <h2 data-i18n="transTitle" class="text-lg font-extrabold uppercase text-[#0b4d67] border-b-2 border-amber-400 pb-1.5 flex items-center gap-2">
+          <span>🚌</span> Mezzi di Trasporto e Noleggio
+        </h2>
+
+        <!-- 1st: Bus ARST -->
+        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3.5 space-y-2.5">
+          <p class="font-bold text-[#0b4d67] text-sm flex items-center gap-1.5"><span>🚌</span> <span data-i18n="busTitle">Fermata BUS - Piazza Venezia Giulia (ARST)</span></p>
+          <p class="text-xs text-slate-700 leading-relaxed" data-i18n="busDesc">
+            Linee principali: <strong>ALFA</strong> (Alghero-Fertilia-Aeroporto, 20-60 min), <strong>Linea 1 / A.F.</strong>, <strong>760</strong> (Sassari). Biglietto urbano: <strong>1 €</strong> (anche contactless a bordo). Accessibile in sedia a rotelle ♿.
+          </p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Piazza+Venezia+Giulia+Fertilia" target="_blank" rel="noopener"
+             class="action-btn w-full bg-[#0b4d67] hover:bg-[#0e5a78] text-white font-bold text-xs py-2.5 rounded-xl flex items-center justify-center gap-2">
+            <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#EA4335"/>
+              <circle cx="12" cy="9" r="2.75" fill="#FFFFFF"/>
+            </svg>
+            <span data-i18n="openBusMap">Indicazioni su Google Maps</span>
+          </a>
+        </div>
+
+        <!-- 2nd: Noleggio Auto -->
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 space-y-2.5">
+          <p class="font-bold text-emerald-950 text-sm flex items-center gap-1.5"><span>🚗</span> <span data-i18n="carTitle">Noleggio Auto – Ugo Ortu</span></p>
+          <p class="text-xs text-emerald-900"><span data-i18n="carPhoneLabel">Cellulare diretto:</span> <strong>+39 349 809 8082</strong></p>
+          <div class="grid grid-cols-2 gap-2">
+            <a href="tel:+393498098082" class="action-btn bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2 rounded-xl flex items-center justify-center text-center gap-1">
+              <span>📞</span> <span data-i18n="callUgo">Chiama Ugo</span>
+            </a>
+            <a href="https://maps.app.goo.gl/zW7FsXqhJeeEWjqq8" target="_blank" rel="noopener" class="action-btn bg-[#0b4d67] hover:bg-[#0e5a78] text-white font-bold text-xs py-2 px-2 rounded-xl flex items-center justify-center gap-1.5">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#EA4335"/>
+                <circle cx="12" cy="9" r="2.75" fill="#FFFFFF"/>
+              </svg>
+              <span data-i18n="openBusMap" class="leading-tight">Indicazioni su Google Maps</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3rd: TAXI -->
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 space-y-2.5">
+          <p class="font-bold text-amber-950 text-sm flex items-center gap-1.5"><span>🚕</span> TAXI</p>
+          <p class="text-xs text-amber-900">
+            Consorzio Taxi Alghero: <strong>+39 079 973 9795</strong><br/>
+            Radiotaxi Alghero: <strong>+39 079 989 2028</strong>
+          </p>
+          <div class="grid grid-cols-2 gap-2">
+            <a href="tel:+390799739795" class="action-btn bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2 rounded-xl flex items-center justify-center text-center gap-1">
+              <span>📞</span> <span data-i18n="callTaxi1">Chiama Consorzio Taxi</span>
+            </a>
+            <a href="tel:+390799892028" class="action-btn bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2 rounded-xl flex items-center justify-center text-center gap-1">
+              <span>📞</span> <span data-i18n="callTaxi2">Chiama Radiotaxi</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: LOCALI & RISTORANTI CONSIGLIATI -->
+      <section id="mangiare" class="bg-white rounded-3xl p-4 shadow-md border-2 border-orange-200 space-y-3">
+        <h2 data-i18n="eatTitle" class="text-lg font-extrabold uppercase text-[#0b4d67] border-b-2 border-orange-400 pb-1.5 flex items-center gap-2">
+          <span>🍕</span> Locali e Ristoranti Consigliati
+        </h2>
+
+        <div class="space-y-2.5">
+          <!-- Il Paguro -->
+          <div class="flex items-center justify-between gap-2 bg-orange-50 border border-orange-200 rounded-2xl p-3">
+            <div class="min-w-0">
+              <p class="font-extrabold text-orange-950 text-sm">Il Paguro</p>
+              <p data-i18n="eatPaguroDesc" class="text-xs text-orange-800">Ristorante e Pizzeria</p>
+            </div>
+            <a href="https://maps.app.goo.gl/KrFYe4f1gbimhYsR6" target="_blank" rel="noopener"
+               class="action-btn bg-[#0b4d67] hover:bg-[#0e5a78] text-white font-bold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 shrink-0 whitespace-nowrap">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#EA4335"/>
+                <circle cx="12" cy="9" r="2.75" fill="#FFFFFF"/>
+              </svg>
+              <span data-i18n="openBusMap">Indicazioni su Google Maps</span>
+            </a>
+          </div>
+
+          <!-- Cohiba -->
+          <div class="flex items-center justify-between gap-2 bg-orange-50 border border-orange-200 rounded-2xl p-3">
+            <div class="min-w-0">
+              <p class="font-extrabold text-orange-950 text-sm">Cohiba</p>
+              <p data-i18n="eatCohibaDesc" class="text-xs text-orange-800">Ristorante, Pizzeria e Pub</p>
+            </div>
+            <a href="https://maps.app.goo.gl/dGXcLiC2FyEt3eFw7" target="_blank" rel="noopener"
+               class="action-btn bg-[#0b4d67] hover:bg-[#0e5a78] text-white font-bold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 shrink-0 whitespace-nowrap">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#EA4335"/>
+                <circle cx="12" cy="9" r="2.75" fill="#FFFFFF"/>
+              </svg>
+              <span data-i18n="openBusMap">Indicazioni su Google Maps</span>
+            </a>
+          </div>
+
+          <!-- Ballarini -->
+          <div class="flex items-center justify-between gap-2 bg-orange-50 border border-orange-200 rounded-2xl p-3">
+            <div class="min-w-0">
+              <p class="font-extrabold text-orange-950 text-sm">Ballarini</p>
+              <p data-i18n="eatBallariniDesc" class="text-xs text-orange-800">Bar, Focacceria e Ristorante</p>
+            </div>
+            <a href="https://maps.app.goo.gl/b4mMELKuQEC1Rc3N9" target="_blank" rel="noopener"
+               class="action-btn bg-[#0b4d67] hover:bg-[#0e5a78] text-white font-bold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 shrink-0 whitespace-nowrap">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#EA4335"/>
+                <circle cx="12" cy="9" r="2.75" fill="#FFFFFF"/>
+              </svg>
+              <span data-i18n="openBusMap">Indicazioni su Google Maps</span>
+            </a>
+          </div>
+
+          <!-- 4 PUNTO 6 -->
+          <div class="flex items-center justify-between gap-2 bg-orange-50 border border-orange-200 rounded-2xl p-3">
+            <div class="min-w-0">
+              <p class="font-extrabold text-orange-950 text-sm">4 PUNTO 6</p>
+              <p data-i18n="eat46Desc" class="text-xs text-orange-800">Lounge Bar e Ristorante</p>
+            </div>
+            <a href="https://maps.app.goo.gl/MZuRfjZvtKMExAcr7" target="_blank" rel="noopener"
+               class="action-btn bg-[#0b4d67] hover:bg-[#0e5a78] text-white font-bold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 shrink-0 whitespace-nowrap">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#EA4335"/>
+                <circle cx="12" cy="9" r="2.75" fill="#FFFFFF"/>
+              </svg>
+              <span data-i18n="openBusMap">Indicazioni su Google Maps</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: SUPERMERCATO & FARMACIA -->
+      <section id="servizi" class="bg-white rounded-3xl p-4 shadow-md border-2 border-teal-200 space-y-3">
+        <h2 data-i18n="servTitle" class="text-lg font-extrabold uppercase text-[#0b4d67] border-b-2 border-teal-400 pb-1.5 flex items-center gap-2">
+          <span>🛒</span> Supermercato e Farmacia
+        </h2>
+
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2 bg-teal-50 border border-teal-200 rounded-2xl p-3">
+            <div class="min-w-0">
+              <p data-i18n="coopTitle" class="font-extrabold text-teal-950 text-sm">Supermercato Coop</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Coop+Fertilia" target="_blank" rel="noopener"
+               class="action-btn bg-[#0b4d67] hover:bg-[#0e5a78] text-white font-bold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 shrink-0 whitespace-nowrap">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#EA4335"/>
+                <circle cx="12" cy="9" r="2.75" fill="#FFFFFF"/>
+              </svg>
+              <span data-i18n="openBusMap">Indicazioni su Google Maps</span>
+            </a>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 bg-teal-50 border border-teal-200 rounded-2xl p-3">
+            <div class="min-w-0">
+              <p data-i18n="pharmacyTitle" class="font-extrabold text-teal-950 text-sm">Farmacia</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Farmacia+Fertilia" target="_blank" rel="noopener"
+               class="action-btn bg-[#0b4d67] hover:bg-[#0e5a78] text-white font-bold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 shrink-0 whitespace-nowrap">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#EA4335"/>
+                <circle cx="12" cy="9" r="2.75" fill="#FFFFFF"/>
+              </svg>
+              <span data-i18n="openBusMap">Indicazioni su Google Maps</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: DISPOSITIVI IN CASA -->
+      <section id="dispositivi" class="bg-white rounded-3xl p-4 shadow-md border-2 border-indigo-200 space-y-2">
+        <h2 data-i18n="devTitle" class="text-lg font-extrabold uppercase text-[#0b4d67] border-b-2 border-indigo-300 pb-1.5 flex items-center gap-2">
+          <span>🔌</span> Dispositivi in casa
+        </h2>
+        <div class="bg-indigo-50 border-2 border-dashed border-indigo-300 rounded-2xl p-4 text-center text-sm text-indigo-800 italic" data-i18n="devPlaceholder">
+          In attesa delle istruzioni degli elettrodomestici da inserire.
+        </div>
+      </section>
+
+      <!-- SECTION: SPIAGGE & PUNTI DI INTERESSE -->
+      <section id="spiagge" class="bg-white rounded-3xl p-4 shadow-md border-2 border-cyan-200 space-y-2">
+        <h2 data-i18n="beachTitle" class="text-lg font-extrabold uppercase text-[#0b4d67] border-b-2 border-cyan-300 pb-1.5 flex items-center gap-2">
+          <span>🏖️</span> Spiagge e Punti di interesse
+        </h2>
+        <div class="bg-cyan-50 border-2 border-dashed border-cyan-300 rounded-2xl p-4 text-center text-sm text-cyan-800 italic" data-i18n="beachPlaceholder">
+          In attesa della lista di spiagge e attrazioni da consigliare agli ospiti.
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#0b4d67] text-sky-100 text-center py-5 px-4 mt-4 border-t-4 border-[#00a8cc]">
+      <p class="font-bold text-sm">Festa d'Estate - Fertilia - Sardegna Welcome Book</p>
+      <p data-i18n="footerWish" class="text-xs text-sky-300 mt-1">☀️ Buona vacanza in Sardegna! 🌊</p>
+    </footer>
+
+  </div>
+
+  <!-- Custom Toast Notification (No alert!) -->
+  <div id="toast">✅ Password copiata!</div>
+
+  <script>
+    const svgCheck = "<svg viewBox='0 0 24 24' class='inline-block w-4 h-4 -mt-0.5 align-middle' fill='none' stroke='#16a34a' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round' aria-label='check'><polyline points='20 6 9 17 4 12'/></svg> <strong style='color:#16a34a;'>[1]</strong>";
+    const svgLock = "<svg viewBox='0 0 24 24' class='inline-block w-4 h-4 -mt-0.5 align-middle' fill='none' stroke='#dc2626' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' aria-label='lock'><rect x='3' y='11' width='18' height='11' rx='2' ry='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4'/></svg> <strong style='color:#dc2626;'>[2]</strong>";
+    const svgDot = "<svg viewBox='0 0 16 16' class='inline-block w-3.5 h-3.5 -mt-0.5 align-middle' aria-label='button'><circle cx='8' cy='8' r='6' fill='#0ea5e9'/></svg> <strong style='color:#0ea5e9;'>[3]</strong>";
+
+    // Complete multilingual dictionary for all UI labels & sections
+    const translations = {
+      it: {
+        heroTagline: "la vostra casa vacanze a due passi dal mare",
+        scrollHint: "Scorri per iniziare",
+        navHome: "Lingue / Home",
+        navIndex: "Indice",
+        indexTitle: "📋 INDICE RAPIDO",
+        idx1Title: "Arrivo e Regole",
+        idx1Sub: "Check-in, Accesso, Wi-Fi",
+        idx2Title: "Numeri Utili",
+        idx2Sub: "Host WhatsApp e 112",
+        idx3Title: "Differenziata",
+        idx3Sub: "Calendario e bidoni",
+        idx4Title: "Trasporti e Auto",
+        idx4Sub: "Taxi, Bus ARST, Noleggio",
+        idx5Title: "Dove Mangiare",
+        idx5Sub: "Ristoranti, Pub e Bar",
+        idx6Title: "Supermercato e Farmacia",
+        idx6Sub: "Servizi essenziali in paese",
+        idx7Title: "Dispositivi in casa",
+        idx7Sub: "In preparazione",
+        idx8Title: "Spiagge e Dintorni",
+        idx8Sub: "In preparazione",
+        arrivoTitle: "🔑 Arrivo, Accesso e Regolamento",
+        howToArrive: "<strong>Come arrivare:</strong> usa solo Google Maps e cerca <strong>\"Festa d'Estate\"</strong> (non l'indirizzo stradale Via Aurelio di Pietro, 14, perché i numeri civici non sono precisi).",
+        openMaps: "\"Festa d'Estate\" su Google Maps",
+        keylessTitle: "🔐 Accesso senza chiavi (Condominio e Appartamento):",
+        keyless1: "<strong>Porta esterna del condominio:</strong> apri con il link dedicato inviato prima del check-in.",
+        keyless2: `<strong>Porta dell'appartamento:</strong> dall'esterno inserisci il codice e premi ${svgCheck}; per chiudere uscendo premi il ${svgLock}; dall'interno premi solo il pulsante centrale ${svgDot} (non girare la manopola).`,
+        rulesTitle: "Regole della Casa",
+        rule1: "Firma del contratto di locazione e pagamento della <strong>tassa di soggiorno</strong> in contanti all'arrivo.",
+        rule2: "<strong>Vietato</strong> fumare all'interno (consentito solo sui terrazzi).",
+        rule3: "<strong>Vietato</strong> introdurre animali.",
+        rule4: "<strong>Silenzio (23:00 - 07:00):</strong> niente musica ad alto volume o schiamazzi (regola condominiale).",
+        wifiNetworkLabel: "Rete",
+        wifiPasswordLabel: "Password",
+        copyWifi: "Copia Password Wi-Fi",
+        numeriTitle: "📞 Numeri Utili e Emergenze",
+        callHost: "Chiama Host",
+        emergencyDesc: "Per i visitatori stranieri questo è il numero per polizia e emergenze sanitarie",
+        diffTitle: "♻️ Raccolta Differenziata",
+        wasteGlass: "Vetro",
+        wasteGlassDesc: "Secchio verde senza sacchetti",
+        wastePaper: "Carta",
+        wastePaperDesc: "Secchio blu senza sacchetti",
+        wasteDry: "Secco Indifferenziato",
+        wasteDryDesc: "Secchio grigio in sacchetto di plastica",
+        wastePlastic: "Plastica & Metallo",
+        wastePlasticDesc: "Solo sacchetto senza secchio",
+        wasteOrganic: "Organico",
+        wasteOrganicDesc: "Secchio marrone sacchetto bio",
+        dayMon: "Lunedì sera",
+        dayTue: "Martedì sera",
+        dayWed: "Mercoledì sera",
+        dayThu: "Giovedì sera",
+        dayOrg: "Dom Mer Ven sera",
+        transTitle: "🚌 Mezzi di Trasporto e Noleggio",
+        busTitle: "Fermata BUS - Piazza Venezia Giulia (ARST)",
+        busDesc: "Linee principali: <strong>ALFA</strong> (Alghero-Fertilia-Aeroporto, 20-60 min), <strong>Linea 1 / A.F.</strong>, <strong>760</strong> (Sassari). Biglietto urbano: <strong>1 €</strong> (anche contactless a bordo). Accessibile in sedia a rotelle ♿.",
+        openBusMap: "Indicazioni su Google Maps",
+        carTitle: "Noleggio Auto – Ugo Ortu",
+        carPhoneLabel: "Cellulare diretto:",
+        callUgo: "Chiama Ugo",
+        callTaxi1: "Chiama Consorzio Taxi",
+        callTaxi2: "Chiama Radiotaxi",
+        eatTitle: "🍕 Locali e Ristoranti Consigliati",
+        eatPaguroDesc: "Ristorante e Pizzeria",
+        eatCohibaDesc: "Ristorante, Pizzeria e Pub",
+        eatBallariniDesc: "Bar, Focacceria e Ristorante",
+        eat46Desc: "Lounge Bar e Ristorante",
+        servTitle: "🛒 Supermercato e Farmacia",
+        coopTitle: "Supermercato Coop",
+        pharmacyTitle: "Farmacia",
+        devTitle: "🔌 Dispositivi in casa",
+        devPlaceholder: "In attesa delle istruzioni degli elettrodomestici da inserire.",
+        beachTitle: "🏖️ Spiagge e Punti di interesse",
+        beachPlaceholder: "In attesa della lista di spiagge e attrazioni da consigliare agli ospiti.",
+        footerWish: "☀️ Buona vacanza in Sardegna! 🌊",
+        toastCopied: "✅ Password Wi-Fi copiata!",
+        toastLang: "🇮🇹 Lingua impostata: Italiano"
+      },
+      en: {
+        heroTagline: "your holiday home just steps from the sea",
+        scrollHint: "Scroll to begin",
+        navHome: "Languages / Home",
+        navIndex: "Index",
+        indexTitle: "📋 QUICK INDEX",
+        idx1Title: "Arrival & Rules",
+        idx1Sub: "Check-in, Access, Wi-Fi",
+        idx2Title: "Useful Numbers",
+        idx2Sub: "Host WhatsApp & 112",
+        idx3Title: "Recycling",
+        idx3Sub: "Schedule & bins",
+        idx4Title: "Transport & Car",
+        idx4Sub: "Taxi, ARST Bus, Rental",
+        idx5Title: "Where to Eat",
+        idx5Sub: "Restaurants, Pubs & Bars",
+        idx6Title: "Market & Pharmacy",
+        idx6Sub: "Essential services",
+        idx7Title: "Appliances",
+        idx7Sub: "Coming soon",
+        idx8Title: "Beaches & Surroundings",
+        idx8Sub: "Coming soon",
+        arrivoTitle: "🔑 Arrival, Access & Rules",
+        howToArrive: "<strong>How to get here:</strong> use Google Maps only and search for <strong>\"Festa d'Estate\"</strong> (not the street address Via Aurelio di Pietro, 14, because house numbers are not accurate).",
+        openMaps: "\"Festa d'Estate\" on Google Maps",
+        keylessTitle: "🔐 Keyless Access (Building and Apartment):",
+        keyless1: "<strong>External building door:</strong> open with the dedicated link sent before check-in.",
+        keyless2: `<strong>Apartment door:</strong> from outside enter the code and press ${svgCheck}; to lock when leaving press ${svgLock}; from inside press only the central button ${svgDot} (do not turn the knob).`,
+        rulesTitle: "House Rules",
+        rule1: "Signing of the rental contract and payment of the <strong>tourist tax</strong> in cash upon arrival.",
+        rule2: "<strong>No smoking</strong> inside (allowed only on the terraces).",
+        rule3: "<strong>No pets</strong> allowed.",
+        rule4: "<strong>Quiet hours (23:00 - 07:00):</strong> no loud music or noise (building rule).",
+        wifiNetworkLabel: "Network",
+        wifiPasswordLabel: "Password",
+        copyWifi: "Copy Wi-Fi Password",
+        numeriTitle: "📞 Useful Numbers & Emergencies",
+        callHost: "Call Host",
+        emergencyDesc: "For foreign visitors, this is the number for police and medical emergencies",
+        diffTitle: "♻️ Waste Recycling",
+        wasteGlass: "Glass",
+        wasteGlassDesc: "Green bin without bags",
+        wastePaper: "Paper",
+        wastePaperDesc: "Blue bin without bags",
+        wasteDry: "Unsorted Waste",
+        wasteDryDesc: "Grey bin with plastic bag",
+        wastePlastic: "Plastic & Metal",
+        wastePlasticDesc: "Bag only without bin",
+        wasteOrganic: "Organic",
+        wasteOrganicDesc: "Brown bin with bio bag",
+        dayMon: "Mon evening",
+        dayTue: "Tue evening",
+        dayWed: "Wed evening",
+        dayThu: "Thu evening",
+        dayOrg: "Sun Wed Fri eve",
+        transTitle: "🚌 Transport & Car Rental",
+        busTitle: "BUS Stop - Piazza Venezia Giulia (ARST)",
+        busDesc: "Main lines: <strong>ALFA</strong> (Alghero-Fertilia-Airport, 20-60 min), <strong>Line 1 / A.F.</strong>, <strong>760</strong> (Sassari). Urban ticket: <strong>€1</strong> (also contactless on board). Wheelchair accessible ♿.",
+        openBusMap: "Directions on Google Maps",
+        carTitle: "Car Rental – Ugo Ortu",
+        carPhoneLabel: "Direct mobile:",
+        callUgo: "Call Ugo",
+        callTaxi1: "Call Consorzio Taxi",
+        callTaxi2: "Call Radiotaxi",
+        eatTitle: "🍕 Recommended Places to Eat",
+        eatPaguroDesc: "Restaurant & Pizzeria",
+        eatCohibaDesc: "Restaurant, Pizzeria & Pub",
+        eatBallariniDesc: "Bar, Focacceria & Restaurant",
+        eat46Desc: "Lounge Bar & Restaurant",
+        servTitle: "🛒 Supermarket & Pharmacy",
+        coopTitle: "Supermarket Coop",
+        pharmacyTitle: "Pharmacy",
+        devTitle: "🔌 Home Appliances",
+        devPlaceholder: "Waiting for appliance instructions to be added.",
+        beachTitle: "🏖️ Beaches & Points of Interest",
+        beachPlaceholder: "Waiting for the list of recommended beaches and attractions.",
+        footerWish: "☀️ Enjoy your holiday in Sardinia! 🌊",
+        toastCopied: "✅ Wi-Fi Password copied!",
+        toastLang: "🇬🇧 Language set: English"
+      },
+      es: {
+        heroTagline: "tu casa de vacaciones a pocos pasos del mar",
+        scrollHint: "Desliza para empezar",
+        navHome: "Idiomas / Inicio",
+        navIndex: "Índice",
+        indexTitle: "📋 ÍNDICE RÁPIDO",
+        idx1Title: "Llegada y Normas",
+        idx1Sub: "Check-in, Acceso, Wi-Fi",
+        idx2Title: "Números Útiles",
+        idx2Sub: "Host WhatsApp y 112",
+        idx3Title: "Reciclaje",
+        idx3Sub: "Calendario y cubos",
+        idx4Title: "Transporte y Coche",
+        idx4Sub: "Taxi, Bus ARST, Alquiler",
+        idx5Title: "Dónde Comer",
+        idx5Sub: "Restaurantes, Pubs y Bares",
+        idx6Title: "Supermercado y Farmacia",
+        idx6Sub: "Servicios esenciales",
+        idx7Title: "Electrodomésticos",
+        idx7Sub: "En preparación",
+        idx8Title: "Playas y Alrededores",
+        idx8Sub: "En preparación",
+        arrivoTitle: "🔑 Llegada, Acceso y Normas",
+        howToArrive: "<strong>Cómo llegar:</strong> usa solo Google Maps y busca <strong>\"Festa d'Estate\"</strong> (no la dirección Via Aurelio di Pietro, 14, porque los números de la calle no son exactos).",
+        openMaps: "\"Festa d'Estate\" en Google Maps",
+        keylessTitle: "🔐 Acceso sin llaves (Edificio y Apartamento):",
+        keyless1: "<strong>Puerta exterior del edificio:</strong> abre con el enlace dedicado enviado antes del check-in.",
+        keyless2: `<strong>Puerta del apartamento:</strong> desde fuera introduce el código y pulsa ${svgCheck}; para cerrar al salir pulsa ${svgLock}; desde dentro pulsa solo el botón central ${svgDot} (no gires el pomo).`,
+        rulesTitle: "Normas de la Casa",
+        rule1: "Firma del contrato de alquiler y pago de la <strong>tasa turística</strong> en efectivo a la llegada.",
+        rule2: "<strong>Prohibido</strong> fumar en el interior (permitido solo en las terrazas).",
+        rule3: "<strong>Prohibido</strong> introducir mascotas.",
+        rule4: "<strong>Silencio (23:00 - 07:00):</strong> no música alta ni ruidos (norma de la comunidad).",
+        wifiNetworkLabel: "Red",
+        wifiPasswordLabel: "Contraseña",
+        copyWifi: "Copiar contraseña Wi-Fi",
+        numeriTitle: "📞 Números Útiles y Emergencias",
+        callHost: "Llamar al Host",
+        emergencyDesc: "Para visitantes extranjeros, este es el número para la policía y emergencias sanitarias",
+        diffTitle: "♻️ Recogida Selectiva",
+        wasteGlass: "Vidrio",
+        wasteGlassDesc: "Cubo verde sin bolsas",
+        wastePaper: "Papel",
+        wastePaperDesc: "Cubo azul sin bolsas",
+        wasteDry: "Resto",
+        wasteDryDesc: "Cubo gris en bolsa de plástico",
+        wastePlastic: "Plástico y Metal",
+        wastePlasticDesc: "Solo bolsa sin cubo",
+        wasteOrganic: "Orgánico",
+        wasteOrganicDesc: "Cubo marrón bolsa bio",
+        dayMon: "Lunes noche",
+        dayTue: "Martes noche",
+        dayWed: "Miércoles noche",
+        dayThu: "Jueves noche",
+        dayOrg: "Dom Mié Vie noche",
+        transTitle: "🚌 Transporte y Alquiler",
+        busTitle: "Parada de BUS - Piazza Venezia Giulia (ARST)",
+        busDesc: "Líneas principales: <strong>ALFA</strong> (Alghero-Fertilia-Aeropuerto, 20-60 min), <strong>Línea 1 / A.F.</strong>, <strong>760</strong> (Sassari). Billete urbano: <strong>1 €</strong> (también contactless a bordo). Accesible en silla de ruedas ♿.",
+        openBusMap: "Cómo llegar en Google Maps",
+        carTitle: "Alquiler de Coches – Ugo Ortu",
+        carPhoneLabel: "Móvil directo:",
+        callUgo: "Llamar a Ugo",
+        callTaxi1: "Llamar Consorzio Taxi",
+        callTaxi2: "Llamar Radiotaxi",
+        eatTitle: "🍕 Restaurantes Recomendados",
+        eatPaguroDesc: "Restaurante y Pizzería",
+        eatCohibaDesc: "Restaurante, Pizzería y Pub",
+        eatBallariniDesc: "Bar, Focacceria y Restaurante",
+        eat46Desc: "Lounge Bar y Restaurante",
+        servTitle: "🛒 Supermercado y Farmacia",
+        coopTitle: "Supermercado Coop",
+        pharmacyTitle: "Farmacia",
+        devTitle: "🔌 Dispositivos en casa",
+        devPlaceholder: "A la espera de las instrucciones de los electrodomésticos.",
+        beachTitle: "🏖️ Playas y Puntos de Interés",
+        beachPlaceholder: "A la espera de la lista de playas y atracciones recomendadas.",
+        footerWish: "☀️ ¡Felices vacaciones en Cerdeña! 🌊",
+        toastCopied: "✅ ¡Contraseña Wi-Fi copiada!",
+        toastLang: "🇪🇸 Idioma: Español"
+      },
+      fr: {
+        heroTagline: "votre maison de vacances à deux pas de la mer",
+        scrollHint: "Défiler pour commencer",
+        navHome: "Langues / Accueil",
+        navIndex: "Index",
+        indexTitle: "📋 INDEX RAPIDE",
+        idx1Title: "Arrivée & Règles",
+        idx1Sub: "Check-in, Accès, Wi-Fi",
+        idx2Title: "Numéros Utiles",
+        idx2Sub: "Host WhatsApp & 112",
+        idx3Title: "Tri Sélectif",
+        idx3Sub: "Calendrier et poubelles",
+        idx4Title: "Transports & Voiture",
+        idx4Sub: "Taxi, Bus ARST, Location",
+        idx5Title: "Où Manger",
+        idx5Sub: "Restaurants, Pubs & Bars",
+        idx6Title: "Supermarché & Pharmacie",
+        idx6Sub: "Services essentiels",
+        idx7Title: "Équipements",
+        idx7Sub: "En préparation",
+        idx8Title: "Plages & Environs",
+        idx8Sub: "En préparation",
+        arrivoTitle: "🔑 Arrivée, Accès & Règlement",
+        howToArrive: "<strong>Comment arriver :</strong> utilisez uniquement Google Maps et recherchez <strong>\"Festa d'Estate\"</strong> (pas l'adresse Via Aurelio di Pietro, 14, car les numéros de rue ne sont pas précis).",
+        openMaps: "\"Festa d'Estate\" sur Google Maps",
+        keylessTitle: "🔐 Accès sans clé (Immeuble et Appartement) :",
+        keyless1: "<strong>Porte extérieure de l'immeuble :</strong> ouvrez avec le lien dédié envoyé avant le check-in.",
+        keyless2: `<strong>Porte de l'appartement :</strong> de l'extérieur saisissez le code et appuyez sur ${svgCheck} ; pour fermer en sortant appuyez sur ${svgLock} ; de l'intérieur appuyez uniquement sur le bouton central ${svgDot} (ne tournez pas la poignée).`,
+        rulesTitle: "Règlement de la Maison",
+        rule1: "Signature du contrat de location et paiement de la <strong>taxe de séjour</strong> en espèces à l'arrivée.",
+        rule2: "<strong>Interdit</strong> de fumer à l'intérieur (autorisé uniquement sur les terrasses).",
+        rule3: "<strong>Interdit</strong> d'introduire des animaux.",
+        rule4: "<strong>Silence (23:00 - 07:00) :</strong> pas de musique forte ni de bruit (règle de copropriété).",
+        wifiNetworkLabel: "Réseau",
+        wifiPasswordLabel: "Mot de passe",
+        copyWifi: "Copier le mot de passe Wi-Fi",
+        numeriTitle: "📞 Numéros Utiles et Urgences",
+        callHost: "Appeler l'Hôte",
+        emergencyDesc: "Pour les visiteurs étrangers, c'est le numéro pour la police et les urgences médicales",
+        diffTitle: "♻️ Tri Sélectif",
+        wasteGlass: "Verre",
+        wasteGlassDesc: "Bac vert sans sacs",
+        wastePaper: "Papier",
+        wastePaperDesc: "Bac bleu sans sacs",
+        wasteDry: "Ordures ménagères",
+        wasteDryDesc: "Bac gris en sac plastique",
+        wastePlastic: "Plastique & Métal",
+        wastePlasticDesc: "Sac uniquement sans bac",
+        wasteOrganic: "Organique",
+        wasteOrganicDesc: "Bac marron sac bio",
+        dayMon: "Lundi soir",
+        dayTue: "Mardi soir",
+        dayWed: "Mercredi soir",
+        dayThu: "Jeudi soir",
+        dayOrg: "Dim Mer Ven soir",
+        transTitle: "🚌 Transports & Location",
+        busTitle: "Arrêt de BUS - Piazza Venezia Giulia (ARST)",
+        busDesc: "Lignes principales : <strong>ALFA</strong> (Alghero-Fertilia-Aéroport, 20-60 min), <strong>Ligne 1 / A.F.</strong>, <strong>760</strong> (Sassari). Ticket urbain : <strong>1 €</strong> (aussi sans contact à bord). Accessible en fauteuil roulant ♿.",
+        openBusMap: "Itinéraire sur Google Maps",
+        carTitle: "Location de Voitures – Ugo Ortu",
+        carPhoneLabel: "Portable direct :",
+        callUgo: "Appeler Ugo",
+        callTaxi1: "Appeler Consorzio Taxi",
+        callTaxi2: "Appeler Radiotaxi",
+        eatTitle: "🍕 Restaurants Recommandés",
+        eatPaguroDesc: "Restaurant et Pizzeria",
+        eatCohibaDesc: "Restaurant, Pizzeria et Pub",
+        eatBallariniDesc: "Bar, Focacceria et Restaurant",
+        eat46Desc: "Lounge Bar et Restaurant",
+        servTitle: "🛒 Supermarché & Pharmacie",
+        coopTitle: "Supermarché Coop",
+        pharmacyTitle: "Pharmacie",
+        devTitle: "🔌 Équipements de la maison",
+        devPlaceholder: "En attente des instructions des appareils.",
+        beachTitle: "🏖️ Plages & Points d'Intérêt",
+        beachPlaceholder: "En attente de la liste des plages et attractions.",
+        footerWish: "☀️ Bonnes vacances en Sardaigne ! 🌊",
+        toastCopied: "✅ Mot de passe Wi-Fi copié !",
+        toastLang: "🇫🇷 Langue : Français"
+      },
+      de: {
+        heroTagline: "Ihr Ferienhaus nur wenige Schritte vom Meer entfernt",
+        scrollHint: "Zum Starten scrollen",
+        navHome: "Sprachen / Start",
+        navIndex: "Index",
+        indexTitle: "📋 SCHNELLINDEX",
+        idx1Title: "Anreise & Regeln",
+        idx1Sub: "Check-in, Zugang, WLAN",
+        idx2Title: "Wichtige Nummern",
+        idx2Sub: "Host WhatsApp & 112",
+        idx3Title: "Mülltrennung",
+        idx3Sub: "Kalender & Tonnen",
+        idx4Title: "Transport & Auto",
+        idx4Sub: "Taxi, ARST Bus, Mietwagen",
+        idx5Title: "Essen & Trinken",
+        idx5Sub: "Restaurants, Pubs & Bars",
+        idx6Title: "Supermarkt & Apotheke",
+        idx6Sub: "Wichtige Dienste",
+        idx7Title: "Geräte im Haus",
+        idx7Sub: "In Vorbereitung",
+        idx8Title: "Strände & Umgebung",
+        idx8Sub: "In Vorbereitung",
+        arrivoTitle: "🔑 Anreise, Zugang & Regeln",
+        howToArrive: "<strong>Anfahrt:</strong> verwenden Sie nur Google Maps und suchen Sie nach <strong>\"Festa d'Estate\"</strong> (nicht nach der Straßenadresse Via Aurelio di Pietro, 14, da die Hausnummern nicht genau sind).",
+        openMaps: "\"Festa d'Estate\" auf Google Maps",
+        keylessTitle: "🔐 Schlüsselloser Zugang (Gebäude und Wohnung):",
+        keyless1: "<strong>Äußere Gebäudetür:</strong> öffnen Sie mit dem speziellen Link, der vor dem Check-in gesendet wird.",
+        keyless2: `<strong>Wohnungstür:</strong> geben Sie von außen den Code ein und drücken Sie ${svgCheck}; zum Abschließen beim Verlassen drücken Sie ${svgLock}; von innen drücken Sie nur die mittlere Taste ${svgDot} (nicht den Knauf drehen).`,
+        rulesTitle: "Hausordnung",
+        rule1: "Unterschrift des Mietvertrags und Zahlung der <strong>Kurtaxe</strong> in bar bei Anreise.",
+        rule2: "Rauchen im Haus <strong>verboten</strong> (nur auf den Terrassen erlaubt).",
+        rule3: "Haustiere sind <strong>verboten</strong>.",
+        rule4: "<strong>Ruhezeit (23:00 - 07:00):</strong> keine laute Musik oder Lärm (Hausordnung).",
+        wifiNetworkLabel: "Netzwerk",
+        wifiPasswordLabel: "Passwort",
+        copyWifi: "WLAN-Passwort kopieren",
+        numeriTitle: "📞 Wichtige Nummern & Notfälle",
+        callHost: "Host anrufen",
+        emergencyDesc: "Für ausländische Besucher ist dies die Nummer für Polizei und medizinische Notfälle",
+        diffTitle: "♻️ Mülltrennung",
+        wasteGlass: "Glas",
+        wasteGlassDesc: "Grüne Tonne ohne Beutel",
+        wastePaper: "Papier",
+        wastePaperDesc: "Blaue Tonne ohne Beutel",
+        wasteDry: "Restmüll",
+        wasteDryDesc: "Graue Tonne im Plastikbeutel",
+        wastePlastic: "Plastik & Metall",
+        wastePlasticDesc: "Nur Beutel ohne Tonne",
+        wasteOrganic: "Biomüll",
+        wasteOrganicDesc: "Braune Tonne Bio-Beutel",
+        dayMon: "Mo Abend",
+        dayTue: "Di Abend",
+        dayWed: "Mi Abend",
+        dayThu: "Do Abend",
+        dayOrg: "So Mi Fr Abend",
+        transTitle: "🚌 Transport & Mietwagen",
+        busTitle: "BUS-Haltestelle - Piazza Venezia Giulia (ARST)",
+        busDesc: "Hauptlinien: <strong>ALFA</strong> (Alghero-Fertilia-Flughafen, 20-60 Min.), <strong>Linie 1 / A.F.</strong>, <strong>760</strong> (Sassari). Stadtfahrkarte: <strong>1 €</strong> (auch kontaktlos an Bord). Rollstuhlgerecht ♿.",
+        openBusMap: "Route auf Google Maps",
+        carTitle: "Autovermietung – Ugo Ortu",
+        carPhoneLabel: "Direkte Mobilnummer:",
+        callUgo: "Ugo anrufen",
+        callTaxi1: "Consorzio Taxi anrufen",
+        callTaxi2: "Radiotaxi anrufen",
+        eatTitle: "🍕 Empfohlene Restaurants",
+        eatPaguroDesc: "Restaurant und Pizzeria",
+        eatCohibaDesc: "Restaurant, Pizzeria und Pub",
+        eatBallariniDesc: "Bar, Focacceria und Restaurant",
+        eat46Desc: "Lounge Bar und Restaurant",
+        servTitle: "🛒 Supermarkt & Apotheke",
+        coopTitle: "Supermarkt Coop",
+        pharmacyTitle: "Apotheke",
+        devTitle: "🔌 Geräte im Haus",
+        devPlaceholder: "Wartet auf die Bedienungsanleitungen der Geräte.",
+        beachTitle: "🏖️ Strände & Sehenswürdigkeiten",
+        beachPlaceholder: "Wartet auf die Liste der empfohlenen Strände.",
+        footerWish: "☀️ Schönen Urlaub auf Sardinien! 🌊",
+        toastCopied: "✅ WLAN-Passwort kopiert!",
+        toastLang: "🇩🇪 Sprache: Deutsch"
+      }
+    };
+
+    let currentLang = 'it';
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2200);
+    }
+
+    function selectLanguage(lang, shouldScroll = true) {
+      if (!translations[lang]) return;
+      currentLang = lang;
+      const dict = translations[lang];
+
+      // Update active flag styling
+      document.querySelectorAll('.flag-btn').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = document.getElementById(`btn-lang-${lang}`);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      // Translate all [data-i18n] elements (innerHTML preserves bolding & inline SVGs)
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      showToast(dict.toastLang);
+
+      if (shouldScroll) {
+        const indexSection = document.getElementById('index');
+        if (indexSection) {
+          indexSection.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    }
+
+    // One-click Copy Wi-Fi Password using execCommand for iframe safety
+    function copyWifiPassword() {
+      const pwd = document.getElementById('wifi-pwd').innerText;
+      const tempInput = document.createElement('input');
+      tempInput.value = pwd;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(translations[currentLang].toastCopied);
+      } catch (err) {
+        showToast('Password: ' + pwd);
+      }
+      document.body.removeChild(tempInput);
+    }
+  </script>
+</body>
+</html>
